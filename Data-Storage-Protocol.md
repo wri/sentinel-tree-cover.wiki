@@ -5,7 +5,7 @@
 - This is loaded into 4-predict and 4-download and indexed by the name or unique path.
 
 ## Data typing
-- Everything in `raw/*` is *stored as* int16, via `np.trunc(array * 65535).astype(np.int16)`
+- Everything in `raw/*` is *stored as* int16, via `np.trunc(array * 65535).astype(np.int16)` **because the original reflectance values are int16 and minimal calculations have occured**
 - Everything in `interim/*` is float32, via `np.float32(array)` **because there are still calculations to be done**
 - Everything in `processed/*` is int32, via `np.trunc(array * 65535).astype(np.int32)`
 - All calculuations are float32, all tensors are float32, meaning that on loading any array, call np.float32(array), and assert that the array is between -10 and 10.
