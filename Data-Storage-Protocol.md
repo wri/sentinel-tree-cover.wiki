@@ -1,5 +1,3 @@
-Welcome to the restoration-mapper wiki!
-
 # Data Storage Protocol
 
 ## Project data base
