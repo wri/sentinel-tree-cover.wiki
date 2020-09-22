@@ -16,3 +16,8 @@
 - Remove SSE block from gates section of ConvGRU
 - Train and test on global 2019 dataset
 - **On <75% CC: 0.852 F1, 0.644 Dice, 0.53 Distance @66 epochs<**
+
+## Sept 22
+- FINAL_LR = 5e-3
+- FINAL_ALPHA = 0.8
+- ALPHA_INCREASE = 0.015
