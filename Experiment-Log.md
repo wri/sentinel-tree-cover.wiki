@@ -21,3 +21,5 @@
 - FINAL_LR = 5e-3
 - FINAL_ALPHA = 0.8
 - ALPHA_INCREASE = 0.015
+- Adding weight to the 0, 100 cases with boundary loss performs **worse**
+- Training alpha for the whole dataset shouldn't go over 0.4, but fine tune alpha can work at 0.8
