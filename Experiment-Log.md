@@ -23,3 +23,10 @@
 - ALPHA_INCREASE = 0.015
 - Adding weight to the 0, 100 cases with boundary loss performs **worse**
 - Training alpha for the whole dataset shouldn't go over 0.4, but fine tune alpha can work at 0.8
+
+## Sept 23
+- 2e-5 to 2e-3 underfits @250 epochs
+- 6e-5 to 6e-3 seems better
+- Swap boundary loss for *per-image* lovasz softmax, use mask to utilize BCE for samples <5% tree cover
+- Reduce loss importance of BCE at boundaries to reduce overfitting
+- Increase drop block to 0.75
