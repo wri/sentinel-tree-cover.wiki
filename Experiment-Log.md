@@ -39,3 +39,4 @@
 - the boundary loss cannot be edited because `tf.py_func` is not able to be serialized
 - He normal is better than he uniform
 - Sometimes the network needs to be re-initialized, because it can start with a really bad initialization. Check predictions on a test set after the first epoch. If they are near-uniform, reinitialize the network.
+- Testing out a simple network choice -- **6e-5 to 6e-3, BCE + boundary loss, 1.2 weight, 0.4 alpha, 200 epochs**
