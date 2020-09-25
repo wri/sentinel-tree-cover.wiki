@@ -16,6 +16,8 @@
 - Remove SSE block from gates section of ConvGRU
 - Train and test on global 2019 dataset
 - **On <75% CC: 0.852 F1, 0.644 Dice, 0.53 Distance @66 epochs<**
+- He normal is better than he uniform
+- Sometimes the network needs to be re-initialized, because it can start with a really bad initialization. Check predictions on a test set after the first epoch. If they are near-uniform, reinitialize the network.
 
 ## Sept 22
 - FINAL_LR = 5e-3
