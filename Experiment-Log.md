@@ -30,3 +30,9 @@
 - Swap boundary loss for *per-image* lovasz softmax, use mask to utilize BCE for samples <5% tree cover
 - Reduce loss importance of BCE at boundaries to reduce overfitting
 - Increase drop block to 0.75
+
+## Sept 25
+- per-image lovasz softmax and BCE alone do not produce good segmentation maps
+- it seems that boundary loss is required to produce good segmentation maps
+- 6e-5 to 6e-3 finishes training at 125 epochs
+- increase alpha from 0 to 0.5, with the importance of BL (as opposed to LVS), increasing over time, and BCE decreasing
