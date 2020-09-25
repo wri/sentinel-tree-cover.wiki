@@ -16,8 +16,6 @@
 - Remove SSE block from gates section of ConvGRU
 - Train and test on global 2019 dataset
 - **On <75% CC: 0.852 F1, 0.644 Dice, 0.53 Distance @66 epochs<**
-- He normal is better than he uniform
-- Sometimes the network needs to be re-initialized, because it can start with a really bad initialization. Check predictions on a test set after the first epoch. If they are near-uniform, reinitialize the network.
 
 ## Sept 22
 - FINAL_LR = 5e-3
@@ -39,3 +37,5 @@
 - 6e-5 to 6e-3 finishes training at 125 epochs
 - increase alpha from 0 to 0.5, with the importance of BL (as opposed to LVS), increasing over time, and BCE decreasing
 - the boundary loss cannot be edited because `tf.py_func` is not able to be serialized
+- He normal is better than he uniform
+- Sometimes the network needs to be re-initialized, because it can start with a really bad initialization. Check predictions on a test set after the first epoch. If they are near-uniform, reinitialize the network.
