@@ -40,3 +40,10 @@
 - He normal is better than he uniform
 - Sometimes the network needs to be re-initialized, because it can start with a really bad initialization. Check predictions on a test set after the first epoch. If they are near-uniform, reinitialize the network.
 - Testing out a simple network choice -- **6e-5 to 6e-3, BCE + boundary loss, 1.2 weight, 0.4 alpha, 200 epochs**
+
+## Sept 28
+- 5e-5 to 5e-3 is the best learning rate, good after 100 epochs on all data
+- Boundary loss of 0.33 is too little (in combo with 1.5 BCE weight)
+- Effective number of samples on all data should be ~1.1, 1.5 is definitely too high (too bright of predictions)
+- Reducing the weight of 1 loss pixels in boundary loss to 0.33 - 0.66 is too dramatic (no distinction between borders..) - retesting with 0.66 - 0.8. 
+- Fine tuning with-out boundary loss results in too bright of predictions
