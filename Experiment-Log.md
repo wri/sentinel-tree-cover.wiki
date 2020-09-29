@@ -47,3 +47,8 @@
 - Effective number of samples on all data should be ~1.1, 1.5 is definitely too high (too bright of predictions)
 - Reducing the weight of 1 loss pixels in boundary loss to 0.33 - 0.66 is too dramatic (no distinction between borders..) - retesting with 0.66 - 0.8. 
 - Fine tuning with-out boundary loss results in too bright of predictions
+- **models from sept 22 to sept 29 had foreground only samples with positive boundary loss**
+
+## Sept 29
+- Redoing just the LAC models at 1.0 BCE, 0.5 alpha, fixed boundary loss....
+- Will also redo the global model...
