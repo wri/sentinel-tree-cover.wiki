@@ -53,3 +53,13 @@
 - Redoing just the LAC models at 1.0 BCE, 0.5 alpha, fixed boundary loss....
 - Will also redo the global model...
 - It also generally seems that the locally weighted boundary loss is worse than the original, region sums, weighting
+
+## October 2
+- ZONE_OUT_PROB = 0.20
+- INITIAL_LR = 6e-5
+- FINAL_LR = 6e-3
+- FINAL_ALPHA = 0.33
+- LABEL_SMOOTHING = 0.03
+- MAX_DROPBLOCK = 0.80
+- BCE_WEIGHT: 1.75
+- 100 epochs BCE, 100 epochs Lovasz
