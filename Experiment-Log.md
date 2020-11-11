@@ -63,3 +63,9 @@
 - MAX_DROPBLOCK = 0.80
 - BCE_WEIGHT: 1.75
 - 100 epochs BCE, 100 epochs Lovasz
+
+## November 10
+- Keep drop block at 0.9
+- Swap FPA for a conventional 16 - 8 - 4 - 8 - 16 UNet
+- Mask BCE seems to be better than combining BCE and boundary loss
+- 12 time steps seems to be just as good as 24
