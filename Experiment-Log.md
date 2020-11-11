@@ -69,3 +69,4 @@
 - Swap FPA for a conventional 16 - 8 - 4 - 8 - 16 UNet
 - Mask BCE seems to be better than combining BCE and boundary loss
 - 12 time steps seems to be just as good as 24
+- 1.67 BCE loss is the best BCE loss for the global data
