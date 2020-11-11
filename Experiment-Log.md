@@ -70,3 +70,4 @@
 - Mask BCE seems to be better than combining BCE and boundary loss
 - 12 time steps seems to be just as good as 24
 - 1.67 BCE loss is the best BCE loss for the global data
+- Hyper parameters to tune: zone out (0.0, 0.1, 0.2, 0.3), depth (1, 2, 3), width (32, 64, 128), label smoothing (0, 0.025, 0.05, 0.10), bce masking (0, 0.25, 0.33, 0.5, 0.75, 1), lambda (100, 200, 400, 800), time steps (12, 24) = 7000 models, so do 10% = 700
