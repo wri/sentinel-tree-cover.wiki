@@ -71,3 +71,13 @@
 - 12 time steps seems to be just as good as 24
 - 1.67 BCE loss is the best BCE loss for the global data
 - Hyper parameters to tune: zone out (0.0, 0.1, 0.2, 0.3), depth (1, 2, 3), width (32, 64, 128), label smoothing (0, 0.025, 0.05, 0.10), bce masking (0, 0.25, 0.33, 0.5, 0.75, 1), lambda (100, 200, 400, 800), time steps (12, 24) = 7000 models, so do 10% = 700
+
+
+## December 22
+- Layer norm performs better than no layer norm in ConvGRU
+- Zoneout + Layer norm performs better than just Layer norm
+- Dropblock size 4 performs better than drop block size 3
+- Input image size of 24 performs better than input image size of 16
+- Current model is a UNET with 24 - 12 - 6 - 4 - 8 - 16 - 14
+- Conv relu BN is better than Conv BN relu
+- 
