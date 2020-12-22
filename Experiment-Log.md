@@ -3,12 +3,8 @@
 ## September 17
 
 - GRU_FILTERS: 32
-- INITIAL_LR: 1e-4
-- FINAL_LR: 2e-2
-- FINAL_ALPHA: 0.5
-- LABEL_SMOOTHING: 0.03
-- MAX_DROPBLOCK: 0.90
-
+- Learning rate from 1e-4 to 2e-2
+- Alpha 0.5, smooth 0.03, drop block 0.90
 - Reconstruct FPA module to mirror https://github.com/JaveyWang/Pyramid-Attention-Networks-pytorch
 - Remove SSE block from gates section of ConvGRU
 - Train and test on global 2019 dataset
