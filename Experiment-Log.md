@@ -74,10 +74,10 @@
 
 
 ## December 22
-- Layer norm performs better than no layer norm in ConvGRU
-- Zoneout + Layer norm performs better than just Layer norm
-- Zoneout of 0.2 is better than 0.5
-- Dropblock size 4 performs better than drop block size 3
+- **Layer norm &#8593;**
+- **Zoneout + Layer norm &#8593;** 
+- **Zoneout of 0.2 &#8593;** compared to 0.1, 0.5
+- **Dropblock size 4** &#8593; size 3 
 - Input image size of 24 performs better than input image size of 16
 - Current model is a UNET with 24 - 12 - 6 - 4 - 8 - 16 - 14
 - Conv relu BN is better than Conv BN relu
