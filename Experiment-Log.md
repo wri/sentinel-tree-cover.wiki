@@ -80,4 +80,11 @@
 - Input image size of 24 performs better than input image size of 16
 - Current model is a UNET with 24 - 12 - 6 - 4 - 8 - 16 - 14
 - Conv relu BN is better than Conv BN relu
-- 
+
+
+Future tuning needs:
+- SSE vs no SSE (2)
+- BCE vs boundary + BCE (2)
+- Final alpha (0.1, 0.2, 0.3, 0.4, 0.5)
+- Label smoothing vs no label smoothing (0., 0.03, 0.05, 0.10)
+- Lambda for Whittaker smoother (0, 50, 100, 200, 400, 800)
