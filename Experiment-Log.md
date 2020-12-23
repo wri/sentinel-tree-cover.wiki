@@ -59,8 +59,12 @@
 - **Input size 24 &#8593;** than 16
 - Current model is a UNET with 24 - 12 - 6 - 4 - 8 - 16 - 14
 - **Conv relu BN &#8593;** than Conv BN relu
-- No SSE block in GRU gives a smoother learning curve, unclear about effect on overall performance
+- SSE Block in GRU makes training unstable, but +1 percent accuracy
 - **BCE + Boundary &#8593;** no boundary
+- Alpha above 0.5 is worse
+- Upsample, ConvBlock, Concat, ConvBlock is better than Up, Concat, Conv Conv
+- 5e-5 Adam is best
+- 5e-5 to 1e-4 SGDM is best for finetuning
 
 Future tuning needs:
 - Zoneout (0.15, 0.2, 0.25)
