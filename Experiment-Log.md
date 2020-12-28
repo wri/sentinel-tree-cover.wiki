@@ -71,3 +71,7 @@ Future tuning needs:
 - Final alpha (0.1, 0.2, 0.3, 0.4, 0.5)
 - Label smoothing vs no label smoothing (0., 0.03, 0.05, 0.10)
 - Lambda for Whittaker smoother (0, 50, 100, 200, 400, 800)
+
+## December 28
+- Batch size 32 **&#8593;** batch size 20, more stable training
+- Dropblock at 0.95 or 0.975 is best (?)
