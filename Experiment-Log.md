@@ -62,8 +62,8 @@
 - SSE Block in GRU makes training unstable, but +1 percent accuracy
 - **BCE + Boundary &#8593;** no boundary
 - Alpha above 0.5 is worse
-- Upsample, ConvBlock, Concat, ConvBlock is better than Up, Concat, Conv Conv
-- 5e-5 Adam is best
+- **Upsample, ConvBlock, Concat, ConvBlock** is better than Up, Concat, Conv Conv
+- **5e-5 Adam** is best
 - 5e-5 to 1e-4 SGDM is best for finetuning
 
 Future tuning needs:
@@ -73,6 +73,6 @@ Future tuning needs:
 - Lambda for Whittaker smoother (0, 50, 100, 200, 400, 800)
 
 ## December 28
-- Batch size 32 **&#8593;** batch size 20, more stable training
-- Dropblock at 0.95 or 0.975 is best (?)
-- Do not add DropBlock to the decoder, only the encoder
+- **Batch size 32 &#8593;** batch size 20, more stable training
+- **Dropblock at 0.95** or 0.975 is best (?)
+- **No DropBlock in decoder**
