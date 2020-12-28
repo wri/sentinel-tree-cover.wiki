@@ -75,3 +75,4 @@ Future tuning needs:
 ## December 28
 - Batch size 32 **&#8593;** batch size 20, more stable training
 - Dropblock at 0.95 or 0.975 is best (?)
+- Do not add DropBlock to the decoder, only the encoder
