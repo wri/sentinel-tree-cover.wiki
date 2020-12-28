@@ -1,7 +1,6 @@
 ## Make sure up-to-date with master
 
-```git pull origin master
-```
+```git pull origin master```
 
 ## Make branch
 
