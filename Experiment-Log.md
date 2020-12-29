@@ -76,3 +76,6 @@ Future tuning needs:
 - **Batch size 32 &#8593;** batch size 20, more stable training
 - **Dropblock at 0.95** or 0.975 is best (?)
 - **No DropBlock in decoder**
+- **Swish activation &#8593;** than relu
+- **Group norm in convGRU &#8593;** than layer norm
+- **Group norm in first 2 encoder blocks&#8593; ** than batch renorm everywhere
