@@ -79,3 +79,7 @@ Future tuning needs:
 - **Swish activation &#8593;** than relu
 - **Group norm in convGRU &#8593;** than layer norm
 - **Group norm in first 2 encoder blocks&#8593;** than batch renorm everywhere
+
+## December 30
+- **Adabound 1e-3 to 1e-1 &#8593;, reduce LR by 5 at 50 epochs** than Adam 5e-5
+- Retrying GN-everywhere, vanilla GRU in early January
