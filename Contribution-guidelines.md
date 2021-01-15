@@ -10,4 +10,11 @@
 
 ```git push origin branch-name```
 
-## Makee a pull request
+## (Optional) Rebase to master
+
+```
+git fetch origin
+git rebase origin/master
+```
+
+## Make a pull request
