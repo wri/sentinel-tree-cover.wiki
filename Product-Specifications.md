@@ -1,5 +1,3 @@
-# Product Specifications
-
 ## Background
 The Trees Outside of Forests (TOF) data maps tree extent at the ten-meter scale. Each pixel demarcates the presence of one or more trees with canopy diameters of larger than 3 meters or a minimum tree cover, which can range from 20-50% as specified by the user. The data enables accurate reporting of tree cover in urban areas, tree cover on agricultural lands, and tree cover in open canopy and dry forest ecosystems. 
 
