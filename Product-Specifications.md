@@ -1,9 +1,9 @@
 ## Background
-The Trees Outside of Forests (TOF) data maps tree extent at the ten-meter scale. Each pixel demarcates the presence of one or more trees with canopy diameters of larger than 3 meters or a minimum tree cover, which can range from 20-50% as specified by the user. The data enables accurate reporting of tree cover in urban areas, tree cover on agricultural lands, and tree cover in open canopy and dry forest ecosystems. 
+The trees in complex landscapes data maps tree extent at the ten-meter scale. Each pixel demarcates the presence of one or more trees with canopy diameters of larger than 3 meters or a minimum tree cover, which can range from 20-50% as specified by the user. The data enables accurate reporting of tree cover in urban areas, tree cover on agricultural lands, and tree cover in open canopy and dry forest ecosystems. 
 
 In contrast to trees inside of closed-canopy forests, not much is known about the spatial extent and distribution of scattered trees at a global scale. Due to the cost of high-resolution satellite imagery, global monitoring systems rely on medium-resolution satellites to monitor land use and land use change. However, detecting and monitoring scattered trees with an open canopy using medium-resolution satellites is difficult because individual trees often cover a smaller footprint than the satellites’ resolution. Additionally, the variable background land uses and canopy shapes of trees cause a high variability in their spectral signatures, making them difficult to track. This creates a large data gap, where millions of hectares of trees are not accounted for in national or global tree cover statistics. 
 
-The most extensively used global dataset for forest monitoring is that of [Hansen et al. (2013)](https://science.sciencemag.org/content/342/6160/850). The TOF dataset provides complementary monitoring data for mosaic and non-forested ecosystems.
+The most extensively used global dataset for forest monitoring is that of [Hansen et al. (2013)](https://science.sciencemag.org/content/342/6160/850). The dataset provides complementary monitoring data for mosaic and non-forested ecosystems.
 
 ***
 
@@ -18,9 +18,7 @@ Data is processed and available for regions that have the potential to support t
 * Sparse tree
 * Urban
 
-Note that only homogenous grasslands, shrublands, and forests are excluded from the land cover classes. If more than 35% of a selected 6x6 km tile is classified as one of the above land cover categories, the entire 6x6 km tile is considered a potential extent of trees outside of forests. This means that steppe grasslands with no trees are excluded, but savannah grasslands with scattered tree cover are typically included. Similarly, the interior of contiguous forests (such as the Amazon and Congo) is excluded, but mosaic forests and the edges of large forests are almost always included.  
-
-Note that only homogenous grasslands, shrublands, and forests are excluded from the land cover classes. If more than 35% of a selected 6x6 km tile is classified as one of the above land cover categories, the entire 6x6 km pixel is considered a potential extent of trees outside of forests. This means that steppe grasslands with no trees are excluded, but savannah grasslands with scattered tree cover are typically included. Similarly, the interior of contiguous forests (such as the Amazon and Congo) is excluded, but mosaic forests and the edges of large forests are almost always included.  
+Note that only homogenous grasslands, shrublands, and forests are excluded from the land cover classes. If more than 35% of a selected 6x6 km tile is classified as one of the above land cover categories, the entire 6x6 km tile is included. This means that steppe grasslands with no trees are excluded, but savannah grasslands with scattered tree cover are typically included. Similarly, the interior of contiguous forests (such as the Amazon and Congo) is excluded, but mosaic forests and the edges of large forests are almost always included.  
 
 
 Fig x. Data extent is visualized in blue. 
