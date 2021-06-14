@@ -20,7 +20,7 @@ Data is processed and available for regions that have the potential to support t
 
 Note that only homogenous grasslands, shrublands, and forests are excluded from the land cover classes. If more than 35% of a selected 6x6 km tile is classified as one of the above land cover categories, the entire 6x6 km tile is included. This means that steppe grasslands with no trees are excluded, but savannah grasslands with scattered tree cover are typically included. Similarly, the interior of contiguous forests (such as the Amazon and Congo) is excluded, but mosaic forests and the edges of large forests are almost always included.  
 
-
+![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/processing-area.png?raw=true)
 Fig x. Data extent is visualized in blue. 
 
 Data is available for all geographic regions with less than 99% average cloud cover for the processing year with less than 270 days of persistent cloud duration. If cloud-free 2020 imagery was not available, the closest available year was used. Sentinel-1 model used if no cloud-free imagery available for the last 6 months of the year. Some (<0.1%) of tiles are missing due to corrupted or missing satellite data. Data in those areas will be corrected or removed in the final data product. The data issues arise due to corrupted radar imagery, and not the model. Data is released in 10,000 sq. km tiles in WGS 84 (EPSG: 4326) for the 2020 calendar year as an 8-bit TIF file with a no-data flag value of 255. 
