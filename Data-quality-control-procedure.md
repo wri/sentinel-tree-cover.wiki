@@ -1,13 +1,7 @@
-1. Run 2020 model with temporal preferred predictions
-2. Select tiles with quality control concerns
-3. Rerun predictions with 2020 median model
-4. Select tiles with quality control concerns
-5. Rerun predictions with 2020 median, smoothed model
-6. Select tiles with quality control concerns
-7. Rerun predictions with 2019 model with temporal preferred predictions
-2. Select tiles with quality control concerns
-3. Rerun predictions with 2019 median model
-4. Select tiles with quality control concerns
-5. Rerun predictions with 2019 median, smoothed model
-6. Select subtiles with quality control concerns
-7. Set subtiles with quality control concerns to no data
+Data quality control is an important step before public release of data. Most quality issues occur because of errors generating either the monthly composites or the annual median, often due to false negatives in the cloud detection process.
+
+1. The first pass is to run the 2020 model with algorithmically determined (temporal or median) predictions
+2. Then, select tiles with quality control concerns and rerun predictions with 2020 median, smoothed model
+3. Select tiles with quality control concerns, rerun predictions with 2019 model
+4. Select tiles with quality control concerns, rerun predictions with 2019 median, smoothed model
+5. Select subtiles with quality control concerns, and set subtiles with quality control concerns to no data
