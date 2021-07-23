@@ -21,7 +21,9 @@ Note that only homogenous grasslands, shrublands, and forests are excluded from 
 
 ![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/process_area.gif?raw=true)
 
-Fig 1. Sampling extent calculations
+Fig 1. Processing extent calculations (Figure to be updated without the border padding).
+
+**Fig 2. TO BE INSERTED Processing extent**
 
 Data is available for all geographic regions with at least 3 cloud-free images (<25% cloud cover for a 400 hectare window) for the processing year. If cloud-free imagery for the processing year was not available, the closest available year was used. Some (<0.1%) of tiles are missing due to corrupted or missing satellite data. Data is released by country in WGS 84 (EPSG: 4326) for the 2020 calendar year as an 8-bit TIF file with a no-data flag value of 255. 
 
@@ -29,7 +31,7 @@ Data is available for all geographic regions with at least 3 cloud-free images (
 
 ## Methodology
 We utilize the Sentinel-2 and Sentinel-1 optical and radar satellite data with a time-series convolutional neural network to perform image segmentation on monthly composite images. A full description of the methodology can be found in [Brandt and Stolle (2020)](https://www.tandfonline.com/doi/abs/10.1080/01431161.2020.1841324) with the following modifications to further improve performance detecting small and scattered trees: 
-* Training the model on 13,800 2-hectare photo-interpreted plots (Figure 2) 
+* Training the model on 13,800 2-hectare photo-interpreted plots (Figure 3) 
 * Applying terrain flattening to the Sentinel-1 data 
 * Improving cloud shadow detection 
 * Altering the neural architecture, including the use of group normalization, swish activations, a wider field of view, and improved hyperparameter tuning 
@@ -38,20 +40,24 @@ We utilize the Sentinel-2 and Sentinel-1 optical and radar satellite data with a
 
 ![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/train-plots.png?raw=true)
 
-Fig 2. Locations of 13,800 2-hectare training plots. 
+Fig 3. Locations of 13,800 2-hectare training plots. 
 
 
 ***
 
 ## Validation and Analysis
-The accuracy of tree cover extent, defined by the detection of tree cover within a 10m x 10m pixel, was assessed for 1,500 140m x 140m photo-interpreted plots distributed across the processing extent (**Update Figure x**). The plots were randomly stratified by biome and land cover. Accuracy was assessed against human-annotated high-resolution imagery. Bootstrap resampling was utilized to develop 80%, 90% and 95% confidence intervals.
-
-**Insert producer, user's accuracy by Biome / Region / Land cover, and update Fig 3**
+The accuracy of tree cover extent, defined by the detection of tree cover within a 10m x 10m pixel, was assessed for 1,500 140m x 140m photo-interpreted plots distributed across the processing extent (**Update Figure 4x**). The plots were randomly stratified by biome and land cover. Accuracy was assessed against human-annotated high-resolution imagery. Bootstrap resampling was utilized to develop 80%, 90% and 95% confidence intervals.
 
 ![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/test-plots.png?raw=true)
-Fig 3. Locations of 1,000 testing plots in red. Data extent is visualized in blue. 
+Fig 4. TO BE UPDATED Locations of 1,000 testing plots in red. Data extent is visualized in blue. 
 
-We also measure the ability to translate the tree extent data to tree cover data. **Some extra information here**.
+**Fig 5. TO BE INSERTED producer, user's accuracy by Biome / Region / Land cover**
+
+We also measure the ability to translate the tree extent data to tree cover data. Due to the relatively small size of Sentinel-2 pixels, it was not feasible to consistently generate training or validation data of cover at a per-pixel scale when labeling high-resolution imagery due to differences in view angles, phenology, and orthorectification, among other inconsistencies. For labelling tree cover, We utilize Bastin et al. 2017’s definition, reported as the percentage of pixels in a given window size wherein a tree canopy intersects the centroid of the pixel. To transform predicted tree extent to tree cover, we average the prediction probabilities within a window as empirically this method was the most stable across tree cover distributions.  
+
+We report the average and 95th percentile of tree cover error for different window sizes in Figure 4.
+
+**Fig 6. TO BE INSERTED Tree cover error distribution by window size**
 
 ***
 
