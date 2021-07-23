@@ -15,8 +15,6 @@ Data is processed and available for regions that have mosaic or heterogeneous tr
 * Urban: 5%
 * Any combination of the above: 35%
 
-**Insert a GIF of the data extent process**
-
 Small holes in the data extent are filled to encourage wall-to-wall mapping.
 
 Note that only homogenous grasslands, shrublands, and forests are excluded from the land cover classes. If more than 35% of a selected 6x6 km tile is classified as one of the above land cover categories, the entire 6x6 km tile is included. This means that steppe grasslands with no trees are excluded, but savannah grasslands with scattered tree cover are typically included. Similarly, the interior of contiguous forests (such as the Amazon and Congo) is excluded, but mosaic forests and the edges of large forests are almost always included.  
@@ -24,7 +22,7 @@ Note that only homogenous grasslands, shrublands, and forests are excluded from 
 ![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/process_area.gif?raw=true)
 Fig 1. Sampling extent calculations
 
-Data is available for all geographic regions with at least 3 cloud-free images. If cloud-free 2020 imagery was not available, the closest available year was used. Some (<0.1%) of tiles are missing due to corrupted or missing satellite data. Data is released by country in WGS 84 (EPSG: 4326) for the 2020 calendar year as an 8-bit TIF file with a no-data flag value of 255. 
+Data is available for all geographic regions with at least 3 cloud-free images for the processing year. If cloud-free 2020 imagery was not available, the closest available year was used. Some (<0.1%) of tiles are missing due to corrupted or missing satellite data. Data is released by country in WGS 84 (EPSG: 4326) for the 2020 calendar year as an 8-bit TIF file with a no-data flag value of 255. 
 
 ***
 
