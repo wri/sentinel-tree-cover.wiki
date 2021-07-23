@@ -21,8 +21,8 @@ Small holes in the data extent are filled to encourage wall-to-wall mapping.
 
 Note that only homogenous grasslands, shrublands, and forests are excluded from the land cover classes. If more than 35% of a selected 6x6 km tile is classified as one of the above land cover categories, the entire 6x6 km tile is included. This means that steppe grasslands with no trees are excluded, but savannah grasslands with scattered tree cover are typically included. Similarly, the interior of contiguous forests (such as the Amazon and Congo) is excluded, but mosaic forests and the edges of large forests are almost always included.  
 
-![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/processing-area.png?raw=true)
-Fig 1. Data extent is visualized in blue. 
+![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/process_area.gif?raw=true)
+Fig 1. Sampling extent calculations
 
 Data is available for all geographic regions with at least 3 cloud-free images. If cloud-free 2020 imagery was not available, the closest available year was used. Some (<0.1%) of tiles are missing due to corrupted or missing satellite data. Data is released by country in WGS 84 (EPSG: 4326) for the 2020 calendar year as an 8-bit TIF file with a no-data flag value of 255. 
 
@@ -30,7 +30,7 @@ Data is available for all geographic regions with at least 3 cloud-free images. 
 
 ## Methodology
 We utilize the Sentinel-2 and Sentinel-1 optical and radar satellite data with a time-series convolutional neural network to perform image segmentation on monthly composite images. A full description of the methodology can be found in [Brandt and Stolle (2020)](https://www.tandfonline.com/doi/abs/10.1080/01431161.2020.1841324) with the following modifications to further improve performance detecting small and scattered trees: 
-* Training the model on 15,000 2-hectare photo-interpreted plots (Figure x) 
+* Training the model on 13,800 2-hectare photo-interpreted plots (Figure 2) 
 * Applying terrain flattening to the Sentinel-1 data 
 * Improving cloud shadow detection 
 * Altering the neural architecture, including the use of group normalization, swish activations, a wider field of view, and improved hyperparameter tuning 
@@ -38,9 +38,8 @@ We utilize the Sentinel-2 and Sentinel-1 optical and radar satellite data with a
 * Adjusting the input remote sensing indices based on hyperparameter tuning 
 
 ![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/train-plots.png?raw=true)
-Fig 2. Locations of 13,500 2-hectare training plots. 
+Fig 2. Locations of 13,800 2-hectare training plots. 
 
-**Update the above figure**
 
 ***
 
