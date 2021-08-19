@@ -4,20 +4,20 @@ The trees in complex landscapes data maps tree extent at the ten-meter scale and
 ***
 
 ## Data Extent
-Data is processed and available for regions that have mosaic or heterogeneous tree distribution. Specifically, the processing extent is defined as regions (6 x 6 km tiles) where a minimum amount of the land cover is not (homogenous) forest, barren ice, shrubland, or grassland based on the ESA 2015 land cover product. This includes the following land cover classes in the ESA product, and the minimum threshold for inclusion: 
+Data is processed and available for regions that have mosaic or heterogeneous tree distribution. Specifically, the processing extent is defined as regions (6 x 6 km tiles) where a minimum amount of the land cover is not (homogenous) forest, barren ice, shrubland, or grassland based on the [ESA 2015 CCI land cover product](http://maps.elie.ucl.ac.be/CCI/viewer/download.php). This includes the following land cover classes in the ESA product, with the minimum threshold for inclusion: 
 * Cropland rainfed: 5%
 * Cropland irrigated: 5%
 * Mosaic cropland: 35%
 * Mosaic natural vegetation: 35%
 * Mosaic tree and shrub: 35%
 * Mosaic herbaceous cover: 35%
-* Sparse tree: 35%
+* Sparse vegetation: 35%
 * Urban: 5%
 * Any combination of the above: 35%
 
 Small holes in the data extent are filled to encourage wall-to-wall mapping, and the total processing area in Latin America and Africa is 1,400 million hectares.
 
-Note that only homogenous grasslands, shrublands, and forests are excluded from the land cover classes. Steppe grasslands with no trees are excluded, but savannah grasslands with scattered tree cover are typically included. Similarly, the interior of contiguous forests (such as the Amazon and Congo) is excluded, but mosaic forests and the edges of large forests are typically included.  
+Note that only homogenous grasslands, shrublands, and forests are excluded from the land cover classes. Steppe grasslands with no trees are excluded, but savannah grasslands with scattered tree cover are typically included. Similarly, the interior of contiguous forests (such as the Amazon and Congo) is excluded, but mosaic forests and the edges of large forests are typically included in the processing extent.  
 
 ![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/process_area.gif?raw=true)
 
@@ -53,7 +53,7 @@ Fig 4. TO BE UPDATED Locations of 1,000 testing plots in red. Data extent is vis
 
 **Fig 5. TO BE INSERTED producer, user's accuracy by Biome / Region / Land cover**
 
-We also measure the ability to translate the tree extent data to tree cover data. Due to the relatively small size of Sentinel-2 pixels, it was not feasible to consistently generate training or validation data of cover at a per-pixel scale when labeling high-resolution imagery due to differences in view angles, phenology, and orthorectification, among other inconsistencies. For labelling tree cover, We utilize Bastin et al. 2017’s definition, reported as the percentage of pixels in a given window size wherein a tree canopy intersects the centroid of the pixel. To transform predicted tree extent to tree cover, we average the prediction probabilities within a window as empirically this method was the most stable across tree cover distributions.  
+We also measure the ability to translate the tree extent data to tree cover data. Due to the relatively small size of Sentinel-2 pixels, it was not feasible to consistently generate training or validation data of cover at a per-pixel scale when labeling high-resolution imagery due to differences in view angles, phenology, and orthorectification, among other inconsistencies. For labelling tree cover, we utilize [Bastin et al. (2017)’s](https://science.sciencemag.org/content/356/6338/635) definition, reported as the percentage of pixels in a given window size wherein a tree canopy intersects the centroid of the pixel. To transform predicted tree extent to tree cover, we average the prediction probabilities within a window as empirically this method was the most stable across tree cover distributions.  
 
 We report the average and 95th percentile of tree cover error for different window sizes in Figure 4.
 
