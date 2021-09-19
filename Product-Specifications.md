@@ -71,7 +71,18 @@ For reference, [Hansen et al. 2013](https://science.sciencemag.org/content/342/6
 ***
 
 ## Limitations
-coming soon.
+
+This is the first version of an ambitious project to utilize monthly optical / radar mosaics at a multi-continental scale. Some issues with the imagery selection process were discovered during the data production process that may cause mispredictions or visual artifacts in the data. The issue stems from inconsistent imagery selection between neighboring tiles, which in areas with high saturation, imagery angles, or steep topography may lead to the identification of different seasonal patterns, and thus tree distributions, between tiles. This issue has been fixed for future data generation and will be retroactively applied in version 1.1 of the data in the future. This issue mostly affects the following areas:
+
+* Mali near the border with southern Mauritania
+* Sudan near the borders with CAR and South Sudan
+* Parts of Southern / coastal Kenya and Somalia
+* Small sections of central Chad
+* Some very small areas in Zambia
+
+
+
+
 
 ***
 
