@@ -80,6 +80,7 @@ This is the first version of an ambitious project to utilize monthly optical / r
 * Small sections of central Chad
 * Some very small areas in Zambia
 
+Another data quality issue sometimes arises at the boundary between Sentinel orbits, since imagery angle has a large impact on the brightness of tree canopies. There may be some missing data, or increased error rates, in these areas, especially when they intersect geographies where remote sensing indices of the canopy structure is very important (e.g. distinguishing closed-canopy shrubs from closed-canopy forests).
 
 
 
