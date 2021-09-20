@@ -38,7 +38,7 @@ We utilize the Sentinel-2 and Sentinel-1 optical and radar satellite data with a
 * Including sharpness aware minimization (SAM) and stochastic weight averaging (SWA)
 * Adjusting the input remote sensing indices based on hyperparameter tuning 
 
-![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/train-plots.png?raw=true)
+![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/train-plots-new.png?raw=true)
 
 Fig 3. Locations of 13,800 2-hectare training plots. 
 
@@ -48,8 +48,8 @@ Fig 3. Locations of 13,800 2-hectare training plots.
 ## Validation and Analysis
 The accuracy of tree cover extent, defined by the detection of tree cover within a 10m x 10m pixel, was assessed for 1,500 140m x 140m photo-interpreted plots distributed across the processing extent (**Update Figure 4x**). The plots were randomly stratified by biome and land cover. Accuracy was assessed against human-annotated high-resolution imagery. Bootstrap resampling was utilized to develop 80%, 90% and 95% confidence intervals.
 
-![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/test-plots.png?raw=true)
-Fig 4. TO BE UPDATED Locations of 1,000 testing plots in red. Data extent is visualized in blue. 
+![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/test-plots-new.png?raw=true)
+Fig 4. TO BE UPDATED Locations of 1,350 testing plots in red. Data extent is visualized in blue. 
 
 **Fig 5. TO BE INSERTED producer, user's accuracy by Biome / Region / Land cover**
 
