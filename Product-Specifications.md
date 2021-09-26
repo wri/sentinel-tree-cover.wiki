@@ -51,7 +51,6 @@ The accuracy of tree cover extent, defined by the detection of tree cover within
 ![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/test-plots-new.png?raw=true)
 Fig 4. Locations of 1,350 testing plots in red. Data extent is visualized in blue. 
 
-![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/test-plots-new.png?raw=true)
 **Fig 5. TO BE INSERTED producer, user's accuracy by Biome / Region / Land cover**
 
 We also measure the ability to translate the tree extent data to tree cover data. Due to the relatively small size of Sentinel-2 pixels, it was not feasible to consistently generate training or validation data of cover at a per-pixel scale when labeling high-resolution imagery due to differences in view angles, phenology, and orthorectification, among other inconsistencies. For labelling tree cover, we utilize [Bastin et al. (2017)’s](https://science.sciencemag.org/content/356/6338/635) definition, reported as the percentage of pixels in a given window size wherein a tree canopy intersects the centroid of the pixel. To transform predicted tree extent to tree cover, we average the prediction probabilities within a window as empirically this method was the most stable across tree cover distributions.  
