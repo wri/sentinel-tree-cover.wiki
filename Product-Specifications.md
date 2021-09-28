@@ -1,5 +1,5 @@
 ## Background
-The trees in complex landscapes data maps tree extent at the ten-meter scale and enables accurate monitoring of trees in urban areas, agricultural lands, and in open canopy and dry forest ecosystems. Each pixel demarcates the presence of one or more trees with canopy diameters of larger than 3 meters. This dataset provides complementary monitoring data for mosaic and non-forested ecosystems when utilized with the [Hansen et al. (2013)](https://science.sciencemag.org/content/342/6160/850) data.
+The trees in mosaic landscapes data maps tree extent at the ten-meter scale and enables accurate monitoring of trees in urban areas, agricultural lands, and in open canopy and dry forest ecosystems. Each pixel demarcates the presence of one or more trees with canopy diameters of larger than 3 meters. This dataset provides complementary monitoring data for mosaic and non-forested ecosystems when utilized with the [Hansen et al. (2013)](https://science.sciencemag.org/content/342/6160/850) data.
 
 ***
 
