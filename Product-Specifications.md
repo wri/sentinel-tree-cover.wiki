@@ -22,8 +22,7 @@ Note that only homogenous grasslands, shrublands, and forests are excluded from 
 ![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/process_area.gif?raw=true)
 **Fig 1.** Processing extent calculations.
 
-![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/highquality/processing_area.png
-?raw=true)
+![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/highquality/processing_area.png?raw=true)
 **Fig 2.** processing extent
 
 Data is available for all geographic regions with at least 3 cloud-free images (<25% cloud cover for a 400 hectare window) for the processing year. If cloud-free imagery for the processing year was not available, the closest available year was used. Some (<0.1%) of tiles are missing due to corrupted or missing satellite data. Data is released by country in WGS 84 (EPSG: 4326) for the 2020 calendar year as an 8-bit TIF file with a no-data flag value of 255. 
@@ -39,7 +38,7 @@ We utilize the Sentinel-2 and Sentinel-1 optical and radar satellite data with a
 * Including sharpness aware minimization (SAM) and stochastic weight averaging (SWA)
 * Adjusting the input remote sensing indices based on hyperparameter tuning 
 
-![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/train-plots-new.png?raw=true)
+![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/highquality/train_plots_new.png?raw=true)
 
 **Fig 3.** Locations of 14,250 2-hectare training plots. 
 
@@ -49,7 +48,7 @@ We utilize the Sentinel-2 and Sentinel-1 optical and radar satellite data with a
 ## Validation and Analysis
 The accuracy of tree cover extent, defined by the detection of tree cover within a 10m x 10m pixel, was assessed for 1,500 140m x 140m photo-interpreted plots distributed across the processing extent (**Update Figure 4x**). The plots were randomly stratified by biome and land cover. Accuracy was assessed against human-annotated high-resolution imagery. Bootstrap resampling was utilized to develop 80%, 90% and 95% confidence intervals.
 
-![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/test-plots-new.png?raw=true)
+![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/highquality/test-plots_new.png?raw=true)
 **Fig 4.** Locations of 1,350 testing plots in red. Data extent is visualized in blue. 
 
 **Fig 5. TO BE INSERTED producer, user's accuracy by Biome / Region / Land cover**
