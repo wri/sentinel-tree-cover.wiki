@@ -47,7 +47,7 @@ We utilize the Sentinel-2 and Sentinel-1 optical and radar satellite data with a
 * Additional data augmentation and model regularization method, including sharpness aware minimization (SAM) and stochastic weight averaging (SWA)
 * Adjusting the input remote sensing indices based on hyperparameter tuning 
 
-Training and validation data were labeled by the authors on Collect Earth Online. A total of 14,500 sample plots sized 140 x 140 meters were labeled with sampling points positioned at 10 meter intervals for 196 samples per plot (Figure 3). Pixels were marked positive if their centroid intersected a tree as identified through photointerpretation of high-resolution satellite imagery. 
+Training and validation data were labeled by the authors on Collect Earth Online. A total of 14,500 sample plots sized 140 x 140 meters were labeled with sampling points positioned at 10 meter intervals for 196 samples per plot (**Figure 3**). Pixels were marked positive if their centroid intersected a tree as identified through photointerpretation of high-resolution satellite imagery. 
 
 ![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/highquality/train_plots_new.png?raw=true)
 
@@ -65,7 +65,7 @@ The accuracy of tree extent and cover was assessed for 264,600 individual pixels
 ![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/highquality/test_plots_new.png?raw=true)
 **Figure 4.** Locations of 1,350 140 x 140 meter testing sample plots totaling 264,600 pixels.
 
-We derive statistics on tree cover for mosaic landscapes in Latin America and Africa at a continental, national, and administrative 1 scale. Tree cover statistics are binned in 10% increments and by land cover class, using the 22 globally consistent land cover categories identified in ESA’s CCI land cover product. All calculations are done utilizing Rasterio version 1.1.5 and GDAL version 2.2.4.  
+We derive statistics on tree cover for mosaic landscapes in Latin America and Africa at a continental, national, and administrative 1 scale. Tree cover statistics are binned in 10% increments and by land cover class, using the 22 globally consistent land cover categories identified in ESA’s CCI land cover product. All calculations are done utilizing [Rasterio version 1.1.5](https://pypi.org/project/rasterio/) and [GDAL version 2.2.4](https://gdal.org/download.html).  
 
 The two main variables measured in the analysis are the average tree cover percentage (calculated as the mean of the per-pixel values within an area of interest) and the total hectares of tree cover falling within each 10% bin. Bootstrap resampling was utilized to develop 80%, 90% and 95% confidence intervals. Overall, we achieve 98.0% user’s accuracy and 98.2% producer’s accuracy, with consistently high accuracy in different land covers (**Figure 6**) and geographic subregions (**Figure 7**). The data also maps tree cover percent with error rates averaging between 3 and 18% and can adequately predict tree cover in open canopy and areas with sparse trees at hectare to sub-hectare scales ranging from 30 x 30 m to 0.5 ha, though in intermediate canopy cover bins the error distributions are wide (**Table 1**). 
 
