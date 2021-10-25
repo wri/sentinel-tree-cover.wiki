@@ -93,3 +93,11 @@ Inconsistent imagery selection during the data production process may cause inac
 In some cases, data quality issues arise at the boundary between Sentinel orbits, which takes place at 290 km longitudinal intervals.  Canopy shapes and brightness can be represented differently due to the different angles at which Sentinel satellites acquire images, resulting in high variability in a canopy’s spectral signature. This makes it much harder to use remote sensing vegetation indices, which are based on special characteristics in spectral features, to distinguish mosaic tree cover. This issue primarily affects regions where the algorithm attempts to distinguish between closed canopy shrubs and closed canopy forests. 
 
 TML defines mosaic landscapes based on the pre-existing stratification of land cover classes in the 2015 European Space Agency (ESA) Climate Change Initiative (CCI) 300 meter land cover product. The processing extent and analysis use these classifications to extract areas of interest, and therefore are subject to its associated limitations and errors. This can manifest as the irregular/inconsistent processing of a single 6 x 6 km tile. 
+
+***
+
+Tell us how you will use TML data and suggest improvements by filling out this survey:
+* [Spanish](https://forms.office.com/Pages/ResponsePage.aspx?id=H6xrR7I22UqGmc2mutH4YnpNgzTkt_5LtwQHboWq7ipUNlRIOTYzVjVIMFdUS0FEWllIUEVDUEJKSi4u)
+* [Portuguese](https://forms.office.com/Pages/ResponsePage.aspx?id=H6xrR7I22UqGmc2mutH4YnpNgzTkt_5LtwQHboWq7ipUQVBIMDZIQUhZU0EzRVcxU1FLQzdDOVI5Ty4u)
+* [French](https://forms.office.com/Pages/ResponsePage.aspx?id=H6xrR7I22UqGmc2mutH4YnpNgzTkt_5LtwQHboWq7ipUQ0VHQzNBRUNXSzA0UVpWNEZQMlUxQVk2OC4u)
+* [English](https://forms.office.com/Pages/ResponsePage.aspx?id=H6xrR7I22UqGmc2mutH4YmMJqDYVRGNHhBI8dlMVbb5UQk1XVEVHWVpGWlkxREhUQlRJRVVDSkhDNCQlQCN0PWcu)
