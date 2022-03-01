@@ -14,7 +14,7 @@ Branch names should follow the standard of `develop-myfeaturename`
 
 ## Merging a develop branch to master
 
-Please rebase your branch to master before submitting a pull request, as this will enable you to go through, step-by-step, and resolve any merge conflicts.
+Please rebase your branch to master before submitting a pull request, as this will enable you to go through, step-by-step, and resolve any merge conflicts. For Jupyter notebooks, `nbdev`'s `nbdev_fix_merge` can be very helpful to resolve conflicts.
 ```
 git fetch origin
 git rebase origin/master
