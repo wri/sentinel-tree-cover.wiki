@@ -12,21 +12,12 @@ The data is derived from multi-temporal convolutional neural network models appl
 
 ## Data Extent
 
-The trees in mosaic landscapes (TML) data maps tree extent and tree cover percent within select mosaic landscapes in Africa and Latin America, totaling more than 1.4 billion hectares. Mosaic landscapes are algorithmically identified by thresholding the land cover data in the [European Space Agency (ESA) Climate Change Initiative (CCI) 300 meter land cover product](http://maps.elie.ucl.ac.be/CCI/viewer/download.php) (**Figure 1**).  Specifically, we process any 6 x 6 km area (corresponding to 20 x 20 ESA CCI pixels) that meets either of the following criteria based on the 2015 CCI land cover map:
-* Contains at least 5% cropland or urban pixels; and/or
-* At least 30% of the total area is comprised of any combination of mosaic cropland, mosaic natural vegetation, mosaic tree and shrub, mosaic herbaceous cover, or sparse tree/vegetation land cover classes.
-
-![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/process_area.gif?raw=true)
-
-**Figure 1.** Steps for calculating processing extent.
-
-We select the 5% and 30% thresholds for the inclusion criterion based on visual assessments of high-resolution imagery within random processing regions, at different thresholds, in order to focus on areas where heterogeneous tree distribution is a primary characteristic of the landscape. We include gaps smaller than 12 x 12 km that are adjacent to areas that fulfill the criteria to increase data coverage around forest edges. The full processing extent is visualized in Figure 2.
-
-![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/highquality/processing_area.png?raw=true)
+The data maps tree extent and tree cover percent within non-deserted regions of the tropics, totaling 4.8 billion hectares.
+![img](https://raw.githubusercontent.com/wri/sentinel-tree-cover/master/references/highquality/new_processing_area.png?raw=true)
 
 **Figure 2.** TML processing extent covering 1,406 million hectares across Latin America and Africa.
 
-Data is available for all geographic regions with at least 3 cloud-free images (<25% cloud cover for a 400 hectare window) for the processing year. If cloud-free imagery for the processing year was not available, the closest available year was used. Some (<0.1%) of tiles are missing due to corrupted or missing satellite data. Data is released by country in WGS 84 (EPSG: 4326) for the 2020 calendar year as an 8-bit TIF file with a no-data flag value of 255. 
+Data is available for all geographic regions with at least 1 cloud-free image for the processing year. If cloud-free imagery for the processing year was not available, the closest available year was used. Some (<0.1%) of tiles are missing due to corrupted or missing satellite data. Data is released by country in WGS 84 (EPSG: 4326) for the 2020 calendar year as an 8-bit TIF file with a no-data flag value of 255. 
 
 ***
 
@@ -47,11 +38,11 @@ We utilize the Sentinel-2 and Sentinel-1 optical and radar satellite data with a
 * Additional data augmentation and model regularization method, including sharpness aware minimization (SAM) and stochastic weight averaging (SWA)
 * Adjusting the input remote sensing indices based on hyperparameter tuning 
 
-Training and validation data were labeled by the authors on Collect Earth Online. A total of 14,500 sample plots sized 140 x 140 meters were labeled with sampling points positioned at 10 meter intervals for 196 samples per plot (**Figure 3**). Pixels were marked positive if their centroid intersected a tree as identified through photointerpretation of high-resolution satellite imagery. 
+Training and validation data were labeled by the authors on Collect Earth Online. A total of 18,000 sample plots sized 140 x 140 meters were labeled with sampling points positioned at 10 meter intervals for 196 samples per plot (**Figure 3**). Pixels were marked positive if their centroid intersected a tree as identified through photointerpretation of high-resolution satellite imagery. 
 
 ![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/highquality/train_plots_new.png?raw=true)
 
-**Figure 3.** Locations of 14,500 training sample plots. 
+**Figure 3.** Locations of 18,000 training sample plots. 
 
 We define a tree according to the height and crown definition of woody vegetation. Woody plants taller than 5 m with a defined crown are considered trees, and woody plants lower than 3 m or without a defined crown are considered shrubs. For woody vegetation with ambiguous heights between 3 and 5 m that cannot be distinguished beetween a tall shrub and a short tree, we establish a minimum crown diameter of 5 meters to distinguish vegetation with a defined crown as a tree. Otherwise, we include all trees with at least a 3 meter crown diameter. As such, woody vegetation between 3 and 5 m height with a defined crown having a diameter of at least five meters are considered trees. 
 
@@ -84,17 +75,20 @@ The two main variables measured in the analysis are the average tree cover perce
 
 ## Limitations
 
-The TML data is still a draft product and data for some regions are subject to change in the future. In its draft form, TML provides complimentary monitoring data for mosaic and non-forested ecosystems when utilized with the [Hansen et al. (2013)](https://science.sciencemag.org/content/342/6160/850) data. Combining with the Hansen et al. (2013) data achieves complete coverage, as TML does not currently cover steppe grasslands or dense, contiguous forests. While the dataset properly excludes non-tree crops, such as tea, sugar, banana, and cacti, it currently does not disambiguate plantation trees from non-plantation trees. 
+The data is still a draft product and data for some regions are subject to change in the future. While the dataset properly excludes non-tree crops, such as tea, sugar, banana, and cacti, it currently does not disambiguate plantation trees from non-plantation trees. 
 
-Inconsistent imagery selection during the data production process may cause inaccurate predictions or visual artifacts in the data. Visual artifacts are artificial distortions in the image that degrade the performance of the image analysis. The issue, which can appear as a line of partially inconsistent pixel values in the image, stems from inconsistent imagery selection between neighboring tiles. Corrections will be retroactively applied in version 1.1 of the data product, but the following regions may be affected in the draft data: 
+Inconsistent imagery selection during the data production process may cause inaccurate predictions or visual artifacts in the data. Visual artifacts are artificial distortions in the image that degrade the performance of the image analysis. The issue, which can appear as a line or region of partially inconsistent pixel values in the image, stems from inconsistent imagery selection between neighboring tiles or issues with the underlying raw satellite imagery. 
 
-* Mali near the border with southern Mauritania 
-* Sudan near the borders with Central African Republic and South Sudan 
-* Parts of coastal Kenya, Tanzania, and Somalia 
+During the production of this dataset, we have improved the image processing pipeline to remove artifacts where possible. However, due to the massive computational scale of this project, not all regions have been back-processed with the most recent image processing pipeline. We will attempt to mitigate artifacts by back processing regions when possible.
 
-In some cases, data quality issues arise at the boundary between Sentinel orbits, which takes place at 290 km longitudinal intervals.  Canopy shapes and brightness can be represented differently due to the different angles at which Sentinel satellites acquire images, resulting in high variability in a canopy’s spectral signature. This makes it much harder to use remote sensing vegetation indices, which are based on special characteristics in spectral features, to distinguish mosaic tree cover. This issue primarily affects regions where the algorithm attempts to distinguish between closed canopy shrubs and closed canopy forests. 
+We are aware of the following types of artifacts:
 
-TML defines mosaic landscapes based on the pre-existing stratification of land cover classes in the 2015 European Space Agency (ESA) Climate Change Initiative (CCI) 300 meter land cover product. The processing extent and analysis use these classifications to extract areas of interest, and therefore are subject to its associated limitations and errors. This can manifest as the irregular/inconsistent processing of a single 6 x 6 km tile. 
+* Artifacts at the boundaries between Sentinel orbits, which takes place at 290 km longitudinal intervals.  Canopy shapes and brightness can be represented differently due to the different angles at which Sentinel satellites acquire images, resulting in high variability in a canopy’s spectral signature. This makes it much harder to use remote sensing vegetation indices to distinguish tree cover.
+* Artifacts due to cloud cover. In some regions, tree cover predictions proximal to locations that had no cloud-free images in the Sentinel 2 archive are erroneous. This was fixed as of 04/20/2022 and affected regions will be back processed in the future.
+* Artifacts due to image normalization. When stitching multiple images together to make a wall to wall map, the available cloud-free image dates may be entirely different between two adjacent locations within 10 km of each other. In these situations, we normalize the band reflectances between the images. This is subject to error if there is a large underlying land use difference between the locations. In the future, data in these regions will be removed, because there is no feasible way to mitigate the artifacts.
+* Artifacts due to outdated processing methods. When we detect an issue, or improve upon a process in the data production, we have attempted to back-process regions that are affected the most. However, some smaller areas have not been back processed. In the future we will release a data quality flag layer to specify where these issues arise, though it affects less than 0.5% of the area. We will also continue to back process affected areas when possible.
+* Artifacts due to back processing. Back processing a region in order to fix underlying data issues may cause a "seam" between areas that have been back processed and those which have not.
+
 
 ***
 Questions? Please contact WRI's Restoration Monitoring Team at restoration.monitoring[at]wri.org.
