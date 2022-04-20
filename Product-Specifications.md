@@ -15,7 +15,7 @@ The data is derived from multi-temporal convolutional neural network models appl
 The data maps tree extent and tree cover percent within non-deserted regions of the tropics, totaling 4.8 billion hectares.
 ![img](https://raw.githubusercontent.com/wri/sentinel-tree-cover/master/references/highquality/new_processing_area.png?raw=true)
 
-**Figure 2.** TML processing extent covering 1,406 million hectares across Latin America and Africa.
+**Figure 2.** TML processing extent covering 4,800 million hectares across Latin America and Africa.
 
 Data is available for all geographic regions with at least 1 cloud-free image for the processing year. If cloud-free imagery for the processing year was not available, the closest available year was used. Some (<0.1%) of tiles are missing due to corrupted or missing satellite data. Data is released by country in WGS 84 (EPSG: 4326) for the 2020 calendar year as an 8-bit TIF file with a no-data flag value of 255. 
 
@@ -75,9 +75,7 @@ The two main variables measured in the analysis are the average tree cover perce
 
 ## Limitations
 
-The data is still a draft product and data for some regions are subject to change in the future. While the dataset properly excludes non-tree crops, such as tea, sugar, banana, and cacti, it currently does not disambiguate plantation trees from non-plantation trees. 
-
-Inconsistent imagery selection during the data production process may cause inaccurate predictions or visual artifacts in the data. Visual artifacts are artificial distortions in the image that degrade the performance of the image analysis. The issue, which can appear as a line or region of partially inconsistent pixel values in the image, stems from inconsistent imagery selection between neighboring tiles or issues with the underlying raw satellite imagery. 
+The data is still a draft product and data for some regions are subject to change in the future to address the following limitations. Inconsistent imagery selection during the data production process may cause inaccurate predictions or visual artifacts in the data. Visual artifacts are artificial distortions in the image that degrade the performance of the image analysis. The issue, which can appear as a line or region of partially inconsistent pixel values in the image, stems from inconsistent imagery selection between neighboring tiles or issues with the underlying raw satellite imagery. 
 
 During the production of this dataset, we have improved the image processing pipeline to remove artifacts where possible. However, due to the massive computational scale of this project, not all regions have been back-processed with the most recent image processing pipeline. We will attempt to mitigate artifacts by back processing regions when possible.
 
