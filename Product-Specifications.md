@@ -87,6 +87,52 @@ We are aware of the following types of artifacts:
 * Artifacts due to outdated processing methods. When we detect an issue, or improve upon a process in the data production, we have attempted to back-process regions that are affected the most. However, some smaller areas have not been re-processed. In the future we will release a data quality flag layer to specify where these issues arise, though it affects less than 0.5% of the area. We will also continue to re-process affected areas when possible.
 * Artifacts due to processing version used. During the data creation, we have sought to continually improve the methodology and results. While we attempt to re-process affected areas when an improvement is made, this is not always possible. In the future, we will both a) release a raster dataset specifying the model version used for each pixel and b) future data releases will all be harmonized, as we have hopefully concluded our processing pipeline updates.
 
+***
+
+## Frequently Asked Questions
+
+### What differentiates this data from other global forest data products? 
+
+The extent of trees in agricultural land, urban areas, and open-canopy or fragmented forests is not yet well understood. These areas can support a wide variety of tree distributions, including sparse tree cover, scattered or clustered open canopy forests, and fragmented closed-canopy forests. These types of tree distributions are very difficult to detect, let alone monitor, with medium resolution satellite imagery. We utilize Sentinel-2 and Sentinel-1 optical and radar satellite data with a time-series convolutional neural network to perform image segmentation on monthly composite images. Our methodology, which builds on [Brandt and Stolle (2020)](https://www.tandfonline.com/doi/abs/10.1080/01431161.2020.1841324), improves performance for detecting small and scattered trees and addresses many of the barriers to deep learning in large-scale remote sensing. 
+
+
+### Can this data detect tree cover gain or loss in my country? 
+
+At present, the data is a single-year snapshot of tree cover for the year 2020. This year we will be working on change detection pilot projects, which will stem back to 2016/2017 and provide insights on tree cover gain and loss. Year-over-year change detection data could have important implications for global carbon models as sustainable land management agendas, especially for geographic regions that have typically been underserved by remote sensing-based monitoring models, such as drylands and other areas with small-scale agriculture. We will begin releasing annual or biannual harmonized change detection data in 2023. 
+
+### Can I use this data to count individual trees? 
+
+This data product measures tree extent for each 10m x 10m pixel. Tree extent refers to the presence of one or more trees intersecting the centroid of the pixel. This means that individual trees are not explicitly mapped. In areas with scattered, open canopy ecosystems, it is often possible to count individual large trees. In areas with dense canopies, or trees spaced less than 10 meters apart, the data does not enable tree counting.  
+
+### What criteria do you use to define a tree? 
+
+We define a tree according to both the height and degree of crown definition. If the woody vegetation is taller than 5m with a defined crown, it is considered a tree. If it is shorter than 3m or without a defined crown it is considered a shrub. If the woody vegetation falls between 3-5m with a defined crown of at least 5m it is considered a tree. This definition is different from Hansen et al. (2013) which considers all vegetation taller than 5m in height as trees. The data excludes monoculture tea, coffee, sugar, banana, and cacti from this definition. 
+
+### Can I use this data to detect tree species? 
+
+The data does not distinguish trees by species. The leaves and branches of different tree species uniquely reflect spectral bands, which can aid in the identification of species. However, there can be variation in how these spectral bands are reflected within a species, due to tree age, health, slope, altitude, phenology and time of day, which makes identification harder.  
+
+### Can I use this data to calculate carbon capture? 
+
+This data is valuable in its contribution to emissions evaluations because it provides additional insight on where carbon sequestration might be happening spatially and over time. There are opportunities to estimate the number of tons of carbon potentially sequestered by a forest and landscape restoration project as a consequence of restoration activities. However, the data is only capable of informing estimates at this time. 
+
+### How soon after a tree planting project can the algorithm detect new trees? 
+
+Measuring and validating the results of a planting project or naturally regenerated area using this data requires a minimum of between 3 and 5 years, depending on growing conditions. As this dataset only represents the year 2020, the tree planting project must have taken place between 2015-2017 (approximate) in order for tree canopies to be mapped. 
+
+### Can the algorithm take in different types of satellite imagery as input?  
+
+At present, the code and methodology available on GitHub uses Sentinel 1 and 2 imagery. It would be possible to apply the methodology to Planet or Landsat imagery. However, many of the preprocessing steps, such as cloud removal and vegetation indices, are currently tailored to the spectral bands for Sentinel 2. 
+
+### Can the data differentiate or detect natural trees in agroforestry systems? 
+
+While the dataset excludes non-tree crops, such as tea, sugar, banana, and cacti, it currently does not distinguish plantation trees from non-plantation trees. This year (2022) we will be working on plantation pilot projects, which will further our ability to separate natural and planted trees. 
+
+### Why am I seeing inconsistencies in the data when I view it on a map? 
+
+The data is still a draft product and data for some regions are subject to change. Inconsistent imagery selection during the data production process may cause inaccurate predictions or visual artifacts in the data. Visual artifacts are artificial distortions in the image that degrade the performance of the image analysis. The issue, which can appear as a line or region of partially inconsistent pixel values in the image, stems from inconsistent imagery selection between neighboring tiles or issues with the underlying raw satellite imagery. Please look at the limitations section above for more details and future plans to address the inconsistencies. 
+
+
 
 ***
 Questions? Please contact WRI's Restoration Monitoring Team at restoration.monitoring[at]wri.org.
