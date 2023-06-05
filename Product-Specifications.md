@@ -15,7 +15,7 @@ The data is derived from multi-temporal convolutional neural network models appl
 The data maps tree extent and tree cover percent within non-deserted regions of the tropics (-23.44° to 23.44° latitude), totaling 4.35 billion hectares.
 ![img](https://raw.githubusercontent.com/wri/sentinel-tree-cover/master/references/highquality/new_processing_area.png?raw=true)
 
-**Figure 1.** Tropical Tree Cover processing extent covering 4,350 million hectares.
+**Figure 1.** Tropical Tree Cover processing extent covering 4.35 billion hectares.
 
 Data is available for all geographic regions with at least 1 cloud-free image for the processing year. If cloud-free imagery for the processing year was not available, the closest available year was used. Some (<0.1%) of tiles are missing due to corrupted or missing satellite data. Data is released by country in WGS 84 (EPSG: 4326) for the 2020 calendar year as an 8-bit TIF file with a no-data flag value of 255. 
 
@@ -38,11 +38,11 @@ We utilize the Sentinel-2 and Sentinel-1 optical and radar satellite data with a
 * Additional data augmentation and model regularization method, including sharpness aware minimization (SAM) and stochastic weight averaging (SWA)
 * Adjusting the input remote sensing indices based on hyperparameter tuning 
 
-Training and validation data were labeled by the authors on Collect Earth Online. A total of 18,000 sample plots sized 140 x 140 meters were labeled with sampling points positioned at 10 meter intervals for 196 samples per plot (**Figure 2**). Pixels were marked positive if their centroid intersected a tree as identified through photointerpretation of high-resolution satellite imagery. 
+Training and validation data were labeled by the authors on Collect Earth Online. A total of 18,100 sample plots sized 140 x 140 meters were labeled with sampling points positioned at 10 meter intervals for 196 samples per plot (**Figure 2**). Pixels were marked positive if their centroid intersected a tree, as identified through photointerpretation of high-resolution satellite imagery. 
 
 ![img](https://ars.els-cdn.com/content/image/1-s2.0-S0034425723001256-gr2_lrg.jpg)
 
-**Figure 2.** Locations of 18,100 training sample plots of 140 x 140 m totaling 3,547,600 training pixels.
+**Figure 2.** Locations of 18,100 training sample plots.
 
 We defined a tree as woody vegetation that is either >5 m in height regardless of canopy diameter, or is between 3 and 5 m in height with a crown of at least a 5-m diameter. 
 
@@ -51,12 +51,12 @@ Tall herbaceous vegetation such as sugarcane, bananas, and cacti, and short wood
 ***
 
 ## Validation and Analysis
-The validation data consisted of 1417 separate set-aside 140 × 140 m plots, corresponding to 277,732 individual pixels, labeled with the same criteria and process as the training data. The validation data sampling schema was a stratified random sample by subregion, ensuring that at least one sample fell within each ecoregion of the processing extent and that there was a minimum distance of 5 km between training and validation data points.  
+The validation data consisted of 1,417 separate set-aside 140 × 140 m plots, corresponding to 277,732 individual pixels, labeled with the same criteria and process as the training data. The validation data sampling schema was a stratified random sample by subregion, ensuring that at least one sample fell within each ecoregion of the processing extent and that there was a minimum distance of 5 km between training and validation data points.  
 
 The validation plots were labeled independently of the model training and calibration and were used to assess only the final model. The validation dataset was used to calculate user's and producer's accuracy for the 10-m tree extent data and for tree cover for the subregion strata and land cover and aridity zone subpopulations. (**Figure 3**). 
 
 ![img](https://ars.els-cdn.com/content/image/1-s2.0-S0034425723001256-gr4_lrg.jpg)
-**Figure 3.** Locations of 1,417 testing sample plots of 140 x 140 m totaling 277,732 individual pixels. 
+**Figure 3.** Locations of 1,417 testing sample plots. 
 
 For the 10-m tree extent data, we calculated user's accuracy (UA, 100% - commission error) and producer's accuracy (PA, 100% - omission error) at the per-pixel scale by first converting tree extent probability to a binary tree extent map by applying a probability threshold of 0.35, which was empirically derived from model evaluation of the receiver operating characteristic curve. To establish confidence intervals for our accuracy assessments, we conducted 10,000 bootstrap iterations to resample plots with replacement for each subregion strata and aridity zone and land cover subpopulation of the validation dataset. We additionally analyzed the UA and PA for a range of patch sizes (the number of connected pixels) within the validation data.  
 
@@ -71,7 +71,7 @@ Comparing our generated tree cover map with the validation set-aside data yielde
 Additional information on our validation analyses can be found in our [publication](https://www.sciencedirect.com/science/article/pii/S0034425723001256).
 
 ![img](https://ars.els-cdn.com/content/image/1-s2.0-S0034425723001256-gr11_lrg.jpg)
-**Figure 4.** Pixelwise user’s accuracy and producer’s accuracy of tree extent for 1417 140 × 140 m test plots, disaggregated by aridity zone (a), subregion (b) and land cover (c). Error bars represent the 80, 90, and 95% confidence intervals as derived from 10,000 bootstrap iterations. Numbers in the x-axis tick labels denote sample size.
+**Figure 4.** Pixelwise user’s accuracy and producer’s accuracy of tree extent for 1,417 140 × 140 m test plots, disaggregated by aridity zone (a), subregion (b) and land cover (c). Error bars represent the 80, 90, and 95% confidence intervals as derived from 10,000 bootstrap iterations. Numbers in the x-axis tick labels denote sample size.
 
 ![img](https://ars.els-cdn.com/content/image/1-s2.0-S0034425723001256-gr12_lrg.jpg)
 **Figure 5.** The relationship between predicted and labeled tree cover at a 70 × 70 m scale for the validation plots (R2 = 0.928, RMSE = 12.23). 
