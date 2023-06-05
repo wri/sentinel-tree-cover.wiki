@@ -144,12 +144,3 @@ At present, the code and methodology available on GitHub are designed for proces
 ### Why am I seeing inconsistencies in the data when I view it on a map? 
 
 Inconsistent imagery selection during the data production process may cause inaccurate predictions or visual artifacts in the data. Visual artifacts are artificial distortions in the image that degrade the performance of the image analysis. The issue, which can appear as a line or region of partially inconsistent pixel values in the image, stems from inconsistent imagery selection between neighboring tiles or issues with the underlying raw satellite imagery. Please look at the limitations section above for more details and future plans to address the inconsistencies. 
-
-***
-Questions? Please contact WRI's Restoration Monitoring Team at restoration.monitoring[at]wri.org.
-
-Tell us how you will use TTC data and suggest improvements by filling out this survey:
-* [Spanish](https://forms.office.com/Pages/ResponsePage.aspx?id=H6xrR7I22UqGmc2mutH4YnpNgzTkt_5LtwQHboWq7ipUNlRIOTYzVjVIMFdUS0FEWllIUEVDUEJKSi4u)
-* [Portuguese](https://forms.office.com/Pages/ResponsePage.aspx?id=H6xrR7I22UqGmc2mutH4YnpNgzTkt_5LtwQHboWq7ipUQVBIMDZIQUhZU0EzRVcxU1FLQzdDOVI5Ty4u)
-* [French](https://forms.office.com/Pages/ResponsePage.aspx?id=H6xrR7I22UqGmc2mutH4YnpNgzTkt_5LtwQHboWq7ipUQ0VHQzNBRUNXSzA0UVpWNEZQMlUxQVk2OC4u)
-* [English](https://forms.office.com/Pages/ResponsePage.aspx?id=H6xrR7I22UqGmc2mutH4YmMJqDYVRGNHhBI8dlMVbb5UQk1XVEVHWVpGWlkxREhUQlRJRVVDSkhDNCQlQCN0PWcu)
