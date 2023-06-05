@@ -1,10 +1,10 @@
 ## Background
 
-The extent of trees in agricultural land, urban areas, and open-canopy or fragmented forests is not yet well understood. These areas, referred to as _mosaic landscapes_, can support a wide variety of tree distributions, including sparse tree cover, scattered or clustered open canopy forests, and fragmented closed-canopy forests. These types of tree systems are very difficult to detect, let alone monitor, with medium resolution satellite imagery. However, they contribute greatly to carbon biomass stocks and landscape connectivity, provide fuel to nearly two-thirds of the world’s population in developing countries, and are the subject of sustainable land management agendas.
+Mapping tree cover with remote sensing is vital for monitoring deforestation, restoration and trends in global land cover change. However, there remains considerable uncertainty about the distribution of tree cover in drylands and in areas with non-forest land use, where patches of trees may cover a smaller area than individual satellite pixels. The launch of the Sentinel satellites in 2015 increased the resolution of freely available remote sensing data to 10 meters, improving tree detection in non-forested areas, especially in drylands, urban areas and on cropland, as well as our ability to monitor trees at small spatial scales. 
 
 Here we present two novel datasets: 
-* **Tree extent**: the continuous probability of the presence of one or more trees in each 10 meter pixel
-* **Tree cover percent**: continuous data representing the proportion of 10 meter pixels containing one or more trees within grids of varying sizes between 30 x 30 and 100 x 100 meters
+* **Tree extent**: the intersection of a 10m pixel centroid by one or more tree canopies. We mapped tree extent probability continuously at a 10m resolution, which is defined as the probability of one or more tree canopies intersecting the centroid of a 10 x 10m pixel.
+* **Tree cover percent**: continuous data representing the average tree extent probability for all pixels within a 70 × 70 m region.
 
 The data is derived from multi-temporal convolutional neural network models applied to Sentinel optical and radar satellite data with methods that build off those in [Brandt and Stolle (2020)](https://www.tandfonline.com/doi/abs/10.1080/01431161.2020.1841324). 
 
@@ -12,10 +12,10 @@ The data is derived from multi-temporal convolutional neural network models appl
 
 ## Data Extent
 
-The data maps tree extent and tree cover percent within non-deserted regions of the tropics, totaling 4.8 billion hectares.
+The data maps tree extent and tree cover percent within non-deserted regions of the tropics (-23.44° to 23.44° latitude), totaling 4.35 billion hectares.
 ![img](https://raw.githubusercontent.com/wri/sentinel-tree-cover/master/references/highquality/new_processing_area.png?raw=true)
 
-**Figure 2.** TTC processing extent covering 4,800 million hectares across Latin America and Africa.
+**Figure 1.** Tropical Tree Cover processing extent covering 4,350 million hectares.
 
 Data is available for all geographic regions with at least 1 cloud-free image for the processing year. If cloud-free imagery for the processing year was not available, the closest available year was used. Some (<0.1%) of tiles are missing due to corrupted or missing satellite data. Data is released by country in WGS 84 (EPSG: 4326) for the 2020 calendar year as an 8-bit TIF file with a no-data flag value of 255. 
 
@@ -31,45 +31,50 @@ We utilize the Sentinel-2 and Sentinel-1 optical and radar satellite data with a
 * Instituting saturation thresholds and azimuth/zenith thresholds to improve the quality of input images
 
 **Data Processing**
-* Training the model on more than 14,000 2-hectare photo-interpreted plots
+* Training the model on 18,100 training sample plots sized 140 x 140m
 * Applying terrain flattening to the Sentinel-1 data 
 * Improving cloud shadow detection 
 * Altering the neural architecture, including the use of group normalization, swish activations, a wider field of view, and improved hyperparameter tuning 
 * Additional data augmentation and model regularization method, including sharpness aware minimization (SAM) and stochastic weight averaging (SWA)
 * Adjusting the input remote sensing indices based on hyperparameter tuning 
 
-Training and validation data were labeled by the authors on Collect Earth Online. A total of 18,000 sample plots sized 140 x 140 meters were labeled with sampling points positioned at 10 meter intervals for 196 samples per plot (**Figure 3**). Pixels were marked positive if their centroid intersected a tree as identified through photointerpretation of high-resolution satellite imagery. 
+Training and validation data were labeled by the authors on Collect Earth Online. A total of 18,000 sample plots sized 140 x 140 meters were labeled with sampling points positioned at 10 meter intervals for 196 samples per plot (**Figure 2**). Pixels were marked positive if their centroid intersected a tree as identified through photointerpretation of high-resolution satellite imagery. 
 
-![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/highquality/train_plots_new.png?raw=true)
+![img](https://ars.els-cdn.com/content/image/1-s2.0-S0034425723001256-gr2_lrg.jpg)
 
-**Figure 3.** Locations of 18,000 training sample plots. 
+**Figure 2.** Locations of 18,100 training sample plots of 140 x 140 m totaling 3,547,600 training pixels.
 
-We define a tree according to the height and crown definition of woody vegetation. Woody plants taller than 5 m with a defined crown are considered trees, and woody plants lower than 3 m or without a defined crown are considered shrubs. For woody vegetation with ambiguous heights between 3 and 5 m that cannot be distinguished beetween a tall shrub and a short tree, we establish a minimum crown diameter of 5 meters to distinguish vegetation with a defined crown as a tree. Otherwise, we include all trees with at least a 3 meter crown diameter. As such, woody vegetation between 3 and 5 m height with a defined crown having a diameter of at least five meters are considered trees. 
+We defined a tree as woody vegetation that is either >5 m in height regardless of canopy diameter, or is between 3 and 5 m in height with a crown of at least a 5-m diameter. 
 
-Tall herbaceous vegetation such as sugarcane, bananas, and cacti, and short woody crops such as tea and coffee are excluded. This definition is different than in [Hansen et al. (2013)](https://science.sciencemag.org/content/342/6160/850) or [Hansen et al. (2003)](https://journals.ametsoc.org/view/journals/eint/7/10/1087-3562_2003_007_0001_gptcaa_2.0.co_2.xml), where all vegetation above 5 meters in height is included, regardless of whether it is woody. Tree-based plantations, such as eucalyptus and avocado are included. Height was determined by the presence of a shadow in high-resolution imagery, interpreting field photography, and/or by considering land cover and ecoregion data. In areas with mixed shrubs and trees, inclusion was determined by considering multitemporal satellite imagery, Google StreetView, and/or proximal field photographs as done in [Bastin et al. (2017)](https://science.sciencemag.org/content/356/6338/635). Shrubs were excluded where they could be differentiated from trees based on the available data.
-
-We utilize Bastin et al. (2017)’s definition of tree cover, defined as the percentage of pixels in a given window size wherein a tree canopy intersects the centroid of the pixel. Tree extent (the per pixel sigmoidal model outputs) is translated to tree cover percent by averaging the per-pixel values within a spatial resolution from 30 to 100 meters. 
+Tall herbaceous vegetation such as sugarcane, bananas, and cacti, and short woody crops such as tea and coffee were not considered trees for the purposes of generating labeled training and testing data. are excluded. This definition is different than in [Hansen et al. (2013)](https://science.sciencemag.org/content/342/6160/850), where all vegetation above 5 meters in height is included, regardless of whether it is woody. Tree-based plantations, such as eucalyptus and avocado are included. When generating training data, vegetation height was estimated by visual interpretation and was not directly modeled with remote sensing. For sample areas with uncertain vegetation height, photo-interpretation was guided by the presence of a shadow in high-resolution imagery, by interpreting field photography (from Google Maps imagery, Google StreetView, and regional forestry experts), and/or by considering national or global land cover and ecoregion data.
 
 ***
 
 ## Validation and Analysis
-The accuracy of tree extent and cover was assessed for 264,600 individual pixels distributed in 1,350 140 x 140 meter photointerpreted plots (0.0002% of the processing area) stratified across the processing extent by ecoregion, such that at least one plot was in each ecoregion containing data within each country (**Figure 4**). 
+The validation data consisted of 1417 separate set-aside 140 × 140 m plots, corresponding to 277,732 individual pixels, labeled with the same criteria and process as the training data. The validation data sampling schema was a stratified random sample by subregion, ensuring that at least one sample fell within each ecoregion of the processing extent and that there was a minimum distance of 5 km between training and validation data points.  
 
-![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/highquality/test_plots_new.png?raw=true)
-**Figure 4.** Locations of 1,350 140 x 140 meter testing sample plots totaling 264,600 pixels.
+The validation plots were labeled independently of the model training and calibration and were used to assess only the final model. The validation dataset was used to calculate user's and producer's accuracy for the 10-m tree extent data and for tree cover for the subregion strata and land cover and aridity zone subpopulations. (**Figure 3**). 
 
-We derive statistics on tree cover for mosaic landscapes in Latin America and Africa at a continental, national, and administrative 1 scale. Tree cover statistics are binned in 10% increments and by land cover class, using the 22 globally consistent land cover categories identified in ESA’s CCI land cover product. All calculations are done utilizing [Rasterio version 1.1.5](https://pypi.org/project/rasterio/) and [GDAL version 2.2.4](https://gdal.org/download.html).  
+![img](https://ars.els-cdn.com/content/image/1-s2.0-S0034425723001256-gr4_lrg.jpg)
+**Figure 3.** Locations of 1,417 testing sample plots of 140 x 140 m totaling 277,732 individual pixels. 
 
-The two main variables measured in the analysis are the average tree cover percentage (calculated as the mean of the per-pixel values within an area of interest) and the total hectares of tree cover falling within each 10% bin. Bootstrap resampling was utilized to develop 80%, 90% and 95% confidence intervals. Overall, we achieve 98.0% user’s accuracy and 98.2% producer’s accuracy, with consistently high accuracy in different land covers (**Figure 6**) and geographic subregions (**Figure 7**). The data also maps tree cover percent with error rates averaging between 3 and 18% and can adequately predict tree cover in open canopy and areas with sparse trees at hectare to sub-hectare scales ranging from 30 x 30 m to 0.5 ha, though in intermediate canopy cover bins the error distributions are wide (**Table 1**). 
+For the 10-m tree extent data, we calculated user's accuracy (UA, 100% - commission error) and producer's accuracy (PA, 100% - omission error) at the per-pixel scale by first converting tree extent probability to a binary tree extent map by applying a probability threshold of 0.35, which was empirically derived from model evaluation of the receiver operating characteristic curve. To establish confidence intervals for our accuracy assessments, we conducted 10,000 bootstrap iterations to resample plots with replacement for each subregion strata and aridity zone and land cover subpopulation of the validation dataset. We additionally analyzed the UA and PA for a range of patch sizes (the number of connected pixels) within the validation data.  
 
-![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/lulc.png?raw=true)
-![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/subregion.png?raw=true)
+For the 70 × 70 m tree cover data, we calculated UA and PA for ≥10% and ≥ 40% tree cover thresholds and 1-9% and 10-39% tree cover ranges for the subregion strata and aridity and land cover subpopulations with at least 20 samples. We also calculated R2 and root mean squared error (RMSE) between the predicted and labeled tree cover data. Next, we validated our tree cover definition by comparing the RMSE, UA, and PA of tree cover from averaging tree extent probabilities versus binary thresholded values across spatial scales and tree cover categories. 
 
-**Figure 6 and 7.** User and producer's accuracy for land cover classes with 80, 90, and 95% confidence intervals derived from 10,000 bootstrapping iterations per category. 
+Lastly, we assessed the sensitivity of our dataset to different woody vegetation types such as shrubs, woodlands, and forests. The lack of recent, spatially granular reference data on woody vegetation limited our ability to conduct a systematic, metric-based analysis of omission and commission errors by vegetation type. Instead, we analyzed the Africover woody cover dataset for the United Republic of Tanzania to evaluate the predicted tree cover distribution across different categories of woody vegetation. More information on this analysis can be found in our [publication](https://www.sciencedirect.com/science/article/pii/S0034425723001256) in Section 2.6 and Section 3.
 
-![img](https://github.com/wri/sentinel-tree-cover/blob/master/references/readme/treecover_errors.png?raw=true)
+Comparing our generated tree extent data with the validation set-aside data yielded 94.0 ± 0.1% overall accuracy, 96.1 ± 0.4% UA, and 97.0 ± 0.5% PA for 10-m binary tree extent detection across the tropics, with strong performance across geographic regions, aridity zones, and land cover classes (Figure 4). In non-forested land covers, our data maintains between 70 and 95% UA and PA, with the lowest accuracy numbers occurring in urban areas. We find aridity to have a strong influence on model accuracy, with considerably lower accuracy in hyper-arid and arid zones.
 
-**Table 1.** Mean and 90th percentile of percent tree cover error at different geographic scales and tree cover percent bins based on 100,000 random samples with replacement of the test data for each entry.
+Comparing our generated tree cover map with the validation set-aside data yielded R2 = 0.928, RMSE = 12.23 (Figure 5). The mean difference of -2.2% indicates a slight underestimation of tree cover compared to validation data. The UA and PA is 92.5 ± 0.5% and 94.6 ± 0.5% for ≥10% tree cover, and 92.9 ± 0.5% and 89.4 ± 0.6% for 0-9%, respectively. As expected, we achieve substantially higher accuracy for identifying closed canopy areas (≥40%, UA = 96.1 ± 2.5%, PA = 94.1 ± 3.4%) than open canopy areas (10-39%, UA = 66.7 ± 3.3%, PA = 69.3 ± 1.5%). Evaluation of UA and PA for areas with ≥10% and ≥ 40% tree cover by land cover class, aridity zone, and subregion finds the lowest accuracies in hyper-arid and arid regions, and in shrub/scrub/otherland. 
+
+Additional information on our validation analyses can be found in our [publication](https://www.sciencedirect.com/science/article/pii/S0034425723001256).
+
+![img](https://ars.els-cdn.com/content/image/1-s2.0-S0034425723001256-gr11_lrg.jpg)
+**Figure 4.** Pixelwise user’s accuracy and producer’s accuracy of tree extent for 1417 140 × 140 m test plots, disaggregated by aridity zone (a), subregion (b) and land cover (c). Error bars represent the 80, 90, and 95% confidence intervals as derived from 10,000 bootstrap iterations. Numbers in the x-axis tick labels denote sample size.
+
+![img](https://ars.els-cdn.com/content/image/1-s2.0-S0034425723001256-gr12_lrg.jpg)
+**Figure 5.** The relationship between predicted and labeled tree cover at a 70 × 70 m scale for the validation plots (R2 = 0.928, RMSE = 12.23). 
 
 ***
 
