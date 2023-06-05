@@ -98,20 +98,23 @@ We are aware of the following types of artifacts:
 
 ### What differentiates this data from other global forest data products? 
 
-The Tropical Tree Cover (TTC) data set maps tree cover across the tropics at a 10-meter resolution for the year 2020. This data set is based on imagery from Sentinel satellites, which increased the resolution of freely available remote sensing data to 10 meters when launched in 2015. Other global tree cover products rely on 30-meter Landsat satellite imagery, which is usually not granular enough to map open canopy forests or small disturbances in closed canopy forests. We utilize Sentinel-2 and Sentinel-1 optical and radar satellite data with a time-series convolutional neural network to perform image segmentation on monthly composite images. Our methodology, which builds on [Brandt and Stolle (2020)](https://www.tandfonline.com/doi/abs/10.1080/01431161.2020.1841324), improves performance for detecting tree cover in non-forested areas, especially in drylands, urban areas and on cropland, as well as our ability to monitor trees at small spatial (local) scales.
+The Tropical Tree Cover (TTC) data set maps tree cover across the tropics at a 10-meter resolution for the year 2020. This data set is based on imagery from Sentinel satellites, which increased the resolution of freely available remote sensing data to 10 meters when launched in 2015. Other global tree cover products rely on 30-meter Landsat satellite imagery, which is usually not granular enough to map open canopy forests or small disturbances in closed canopy forests. We utilize Sentinel-2 and Sentinel-1 optical and radar satellite data with a time-series convolutional neural network to perform image segmentation on monthly composite images. Our methodology, which builds on [Brandt and Stolle (2020)](https://www.tandfonline.com/doi/abs/10.1080/01431161.2020.1841324), improves performance for detecting tree cover in non-forested areas, especially in drylands, urban areas and on cropland, as well as our ability to monitor trees at small spatial (local) scales. 
 
 
 ### Can this data detect tree cover gain or loss in my country? 
 
-At present, the data is a single-year snapshot of tree cover for the year 2020. This year we will be working on change detection pilot projects, which will stem back to 2016/2017 and provide insights on tree cover gain and loss. Year-over-year change detection data could have important implications for global carbon models as sustainable land management agendas, especially for geographic regions that have typically been underserved by remote sensing-based monitoring models, such as drylands and other areas with small-scale agriculture. We will begin releasing annual harmonized change detection data in 2024.
+At present, the data is a single-year snapshot of tree cover for the year 2020. Our team is working on change detection pilot projects, which will stem back to 2016/2017 and provide insights on tree cover gain and loss. Year-over-year change detection data could have important implications for global carbon models as sustainable land management agendas, especially for geographic regions that have typically been underserved by remote sensing-based monitoring models, such as drylands and other areas with small-scale agriculture.  
 
 ### Can I use this data to count individual trees? 
 
-This data product measures tree extent, the intersection of a 10m pixel centroid by one or more tree canopies. This means that individual trees are not explicitly mapped. In areas with scattered, open canopy ecosystems, it is often possible to count individual large trees. In areas with dense canopies, or trees spaced less than 10 meters apart, the data does not enable tree counting.
+This data product measures tree extent, which we define as the intersection of a 10m pixel centroid by one or more tree canopies. This means that individual trees are not explicitly mapped. In areas with scattered, open canopy ecosystems, it is often possible to count individual large trees, but this data is concerned with measuring tree extent, not count.
 
 ### What criteria do you use to define a tree? 
 
-We define a tree according to both the height and degree of crown definition. If the woody vegetation is taller than 5m with a defined crown, it is considered a tree. If it is shorter than 3m or without a defined crown it is considered a shrub. If the woody vegetation falls between 3-5m with a defined crown of at least 5m it is considered a tree. This definition is different from Hansen et al. (2013) which considers all vegetation taller than 5m in height as trees. The data excludes monoculture tea, coffee, sugar, banana, and cacti from this definition. 
+We define a tree as woody vegetation that is either >5 m in height regardless of canopy diameter, or is between 3 and 5 m in height with a minimum 5m diameter canopy. Tall herbaceous vegetation such as sugarcane, bananas, and cacti, and short woody crops such as tea and coffee were not considered trees for the purposes of generating labeled training and testing data. This definition is different from [Hansen et al. (2013)](https://www.science.org/doi/10.1126/science.1244693) which considers all vegetation taller than 5m in height as trees.
+
+### How was vegetation height determined when generating training data? 
+When labeling vegetation for inclusion or exclusion in our tree definition, height was estimated by visual interpretation and was not directly modeled with remote sensing. For sample areas with uncertain vegetation height, photo-interpretation was guided by the presence of a shadow in high-resolution imagery, by interpreting field photography (from Google Maps imagery, Google StreetView, and regional forestry experts), and/or by considering national or global land cover and ecoregion data.  
 
 ### Can I use this data to detect tree species? 
 
@@ -122,12 +125,13 @@ We defined a tree as woody vegetation that is either >5 m in height regardless o
 When labeling vegetation for inclusion or exclusion, height was estimated by visual interpretation and was not directly modeled with remote sensing. For sample areas with uncertain vegetation height, photo-interpretation was guided by the presence of a shadow in high-resolution imagery, by interpreting field photography (from Google Maps imagery, Google StreetView, and regional forestry experts), and/or by considering national or global land cover and ecoregion data. Similar to Bastin et al. (2017), we considered samples where vegetation height was unable to be determined as trees.
 
 ### Can I use this data to detect tree species?
+
 The data does not distinguish trees by species. The leaves and branches of different tree species uniquely reflect spectral bands, which can aid in the identification of species. However, there can be variation in how these spectral bands are reflected within a species, due to tree age, health, slope, altitude, phenology and time of day, which makes identification harder.
 
 
 ### Can I use this data to calculate carbon capture? 
 
-This data is valuable in its contribution to emissions evaluations because it provides more granular insight on where carbon sequestration might be happening spatially. However, the data is only capable of informing estimates at this time. We are currently testing applications of this data set to model aboveground biomass and carbon change on tree planting sites to more accurately monitor carbon removals from restoration and regrowth. Results of these research initiatives will help to better understand tree cover dynamics in the tropics, monitor the progress of smallholder restoration projects and estimate carbon sequestered by these efforts. 
+This data is valuable in its contribution to emissions evaluations because it provides more granular insight on where carbon sequestration might be happening spatially. However, the data is only capable of informing estimates at this time. We are currently testing applications of this data set to model aboveground biomass and carbon change on tree planting sites to more accurately monitor carbon removals from restoration and regrowth. Results of these research initiatives will help to better understand tree cover dynamics in the tropics, monitor the progress of smallholder restoration projects and estimate carbon sequestered by these efforts.  
 
 ### How soon after a tree planting project can the algorithm detect new trees? 
 
@@ -135,17 +139,11 @@ Measuring and validating the results of a planting project or naturally regenera
 
 ### Can the algorithm take in different types of satellite imagery as input?  
 
-At present, the code and methodology available on GitHub uses Sentinel 1 and 2 imagery. It would be possible to apply the methodology to Planet or Landsat imagery. However, many of the preprocessing steps, such as cloud removal and vegetation indices, are currently tailored to the spectral bands for Sentinel 2.
-
-### Can the data differentiate or detect natural trees in agroforestry systems? 
-
-While the dataset excludes non-tree crops, such as tea, sugar, banana, and cacti, it currently does not distinguish plantation trees from non-plantation trees. We are currently working on plantation pilot projects, which will further our ability to separate natural and planted trees.
+At present, the code and methodology available on GitHub are designed for processing Sentinel 1 and Sentinel 2 imagery. It would be possible to apply the methodology to Planet or Landsat imagery. However, many of the preprocessing steps, such as cloud removal and vegetation indices, are currently tailored to the spectral bands for Sentinel 2. 
 
 ### Why am I seeing inconsistencies in the data when I view it on a map? 
 
 Inconsistent imagery selection during the data production process may cause inaccurate predictions or visual artifacts in the data. Visual artifacts are artificial distortions in the image that degrade the performance of the image analysis. The issue, which can appear as a line or region of partially inconsistent pixel values in the image, stems from inconsistent imagery selection between neighboring tiles or issues with the underlying raw satellite imagery. Please look at the limitations section above for more details and future plans to address the inconsistencies. 
-
-
 
 ***
 Questions? Please contact WRI's Restoration Monitoring Team at restoration.monitoring[at]wri.org.
