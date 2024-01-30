@@ -143,4 +143,5 @@ Inconsistent imagery selection during the data production process may cause inac
 
 ### How do I download the data? 
 The Tropical Tree Cover data set is available for viewing on [Global Forest Watch](https://www.globalforestwatch.org/map/?map=eyJkYXRhc2V0cyI6W3siZGF0YXNldCI6InRyb3BpY2FsLXRyZWUtY292ZXIiLCJvcGFjaXR5IjoxLCJ2aXNpYmlsaXR5Ijp0cnVlLCJsYXllcnMiOlsidHJvcGljYWwtdHJlZS1jb3Zlci1tZXRlcnMiXX0seyJkYXRhc2V0IjoicG9saXRpY2FsLWJvdW5kYXJpZXMiLCJsYXllcnMiOlsiZGlzcHV0ZWQtcG9saXRpY2FsLWJvdW5kYXJpZXMiLCJwb2xpdGljYWwtYm91bmRhcmllcyJdLCJvcGFjaXR5IjoxLCJ2aXNpYmlsaXR5Ijp0cnVlfV19&mapMenu=eyJtZW51U2VjdGlvbiI6ImRhdGFzZXRzIiwiZGF0YXNldENhdGVnb3J5IjoibGFuZENvdmVyIn0%3D) and for download on WRI’s [Open Data Portal.](https://data.globalforestwatch.org/datasets/tropical-tree-cover/explore)
+Click [here](https://www.globalforestwatch.org/help/map/guides/download-data/) and scroll to "Download the Tropical Tree Cover Data" for instructions on downloading TTC tiles from the Open Data Portal. 
 
